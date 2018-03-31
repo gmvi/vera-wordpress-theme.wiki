@@ -1,5 +1,10 @@
-Welcome to the wiki for the Vera Project's website.
+# About
+This document is under construction.
 
-Index:  
+# Contributing
+
+## Getting Started
+
+# Index:
 * [Home](https://github.com/gmvi/vera-wordpress/wiki)
 
