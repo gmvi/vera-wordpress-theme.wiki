@@ -5,6 +5,3 @@ This document is under construction.
 
 ## Getting Started
 
-# Index:
-* [Home](https://github.com/gmvi/vera-wordpress/wiki)
-
