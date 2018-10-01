@@ -1,9 +1,7 @@
 # About
 This wiki houses documentation for the website of The Vera Project. The website is implemented as a Wordpress theme (based on [Understrap](https://github.com/understrap/understrap)) and a collection of plugins.
 
-# Contributing
-
-## Install locally
+# Installing
 1. Install a server stack to support Wordpress, such as [MAMP](https://www.mamp.info/en/downloads/)
 2. Open the [MAMP server index page](https://localhost/) and check the "document root" directory
 3. Install [Wordpress](https://wordpress.org/download/). Just unzip `wordpress.zip` into the directory noted above. This should produce a `wordpress/` directory within the document root. Rename this directory to `vera/`. Verify that wordpress is installed correctly by visiting [http://localhost/vera/](http://localhost/vera/)
@@ -14,3 +12,5 @@ This wiki houses documentation for the website of The Vera Project. The website 
 4. Link the `theme/` directory into `wp-content/themes/` and the `plugins/` directory into `wp-content/plugins/`
    (Command line examples coming soon)
 5. Open a command line shell. Move into the `theme/` directory and install Javascript dependencies with `npm install` and `npm install -g gulp`. Run `gulp watch` to start the SASS compiler.
+
+# Syncing with the staging server
