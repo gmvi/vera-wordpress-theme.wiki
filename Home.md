@@ -2,15 +2,15 @@
 This wiki houses documentation for the website of The Vera Project. The website is implemented as a Wordpress theme (based on [Understrap](https://github.com/understrap/understrap)) and a collection of plugins.
 
 # Installing
-1. Install a server stack to support Wordpress, such as [MAMP](https://www.mamp.info/en/downloads/)
-2. Open the [MAMP server index page](https://localhost/) and check the "document root" directory
-3. Install [Wordpress](https://wordpress.org/download/). Just unzip `wordpress.zip` into the directory noted above. This should produce a `wordpress/` directory within the document root. Rename this directory to `vera/`. Verify that wordpress is installed correctly by visiting [http://localhost/vera/](http://localhost/vera/)
-4. Set up a database and credentials for wordpress with [phpMyAdmin](http://localhost/MAMP/index.php?page=phpmyadmin). Open the "User accounts" tab and create a new user, `wordpress`, and be sure to check "Create database with same name and grant all privileges"
-5. Go back to [http://localhost/vera/](http://localhost/vera/) to complete the setup.
-3. Install [Node.js](https://nodejs.org/)
-3. Clone [this repo](https://github.com/gmvi/vera-wordpress) into `vera/wp-content/themes`
-4. Link the `theme/` directory into `wp-content/themes/` and the `plugins/` directory into `wp-content/plugins/`
-   (Command line examples coming soon)
-5. Open a command line shell. Move into the `theme/` directory and install Javascript dependencies with `npm install` and `npm install -g gulp`. Run `gulp watch` to start the SASS compiler.
-
-# Syncing with the staging server
+1. Install a server stack to support Wordpress. These instructions assume you will be using the [MAMP](https://www.mamp.info/en/downloads/) package.
+2. Open your local URL, [http://localhost](http://localhost/), and check the "document root" directory. This is where you will install wordpress.
+3. Install [Wordpress](https://wordpress.org/download/). Just unzip `wordpress.zip` into the directory noted above, and you should have a `wordpress/` directory. Rename this directory to `vera/`. Verify that wordpress is installed correctly by visiting [http://localhost/vera/](http://localhost/vera/). You should see a list of languages.
+4. Set up a database and credentials for wordpress with the browser-based database control panel, [phpMyAdmin](http://localhost/MAMP/index.php?page=phpmyadmin). Open the "User accounts" tab and create a new user, `wordpress`, and make sure to check "Create database with same name and grant all privileges". If you use a weak password, change the Host field to 'localhost' instead of the '%' wildcard.
+5. Go back to [http://localhost/vera/](http://localhost/vera/) to complete the setup. Provide the database credentials you created and create a wordpress user account. If wordpress can't connect to the database, try restarting your computer.
+6. Once you've logged in, you'll see a box describing the new "Gutenburg" editor. We're not building a Gutenburg-enabled theme so click the right box twice to install and activate the "Classic Editor" plugin. Now click the "plugins" entry on the left side menu, and add a new plugin: search for "Advanced Custom Fields". Don't forget to activate it.
+7. Install [Github Desktop](https://desktop.github.com/) and clone [this repo](https://github.com/gmvi/vera-wordpress) into `vera/wp-content/themes` within the "document root" directory noted in step 2. To clone, use the `File > Clone Repository` menu item and enter `gmvi/vera-wordpress-theme` in the URL tab.
+8. [Install the parent theme](http://localhost/wordpress/wp-admin/theme-install.php?search=understrap) and then [activate the theme](http://localhost/vera/wp-admin/themes.php) (The Vera Project 2018, not Understrap). The website will look broken until you sync with the staging server in step 11.
+9. Since we are using the "SASS" CSS extension language, you'll have to install a compiler for it. Install [node.js](https://nodejs.org/en/download/). Now open a command line shell: either Powershell on Windows or Terminal on Mac. Move into the `vera-wordpress-theme/` directory with the `cd [destination]` command, i.e. `cd C:/WAMP/htdocs/vera/wp-content/themes/vera-wordpress-theme`. Install the dependencies with `npm install` and `npm install -g gulp`.
+10. You should have received a file called credentials.sh from George. Copy this file into the theme directory (vera-wordpress-theme).
+11. From the same command line as step 9, run `node scripts/database-pull.js`. This should bring your local database in line with the staging server.
+12. From the same command line, run `gulp watch` to start the SASS compiler. Remember you'll need this command running whenever you work on the project.
