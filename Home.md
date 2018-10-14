@@ -13,3 +13,19 @@ This wiki houses documentation for the website of The Vera Project. The website 
 9. Since we are using the "SASS" language (an extension to CSS), you'll have to install a compiler for it. Install [node.js](https://nodejs.org/en/download/). Now open a command line shell: either Powershell on Windows or Terminal on Mac. Move into the `vera-wordpress-theme/` directory with the `cd [destination]` command, i.e. `cd C:/MAMP/htdocs/vera/wp-content/themes/vera-wordpress-theme` on Windows. Install the dependencies with `npm install` and `npm install -g gulp`.
 10. From the same command line as step 9, run `node scripts/database-pull.js`. This should bring your local database in line with the staging server.
 11. From the same command line, run `gulp watch` to start the SASS compiler. Remember you'll need this command running whenever you work on the project.
+12. Congratulations, you have a local copy of the new Vera website!
+
+# Contributing
+
+## Styling
+Styles are located in `sass/theme/`. The file `_child_theme.scss` is where the bulk of the styles live, and styles that only pertain to a certain section or page should go in their own files. But don't worry to much about that.
+
+## Templates
+Wordpress templates are PHP files that output HTML. Mostly they look like HTML, and any PHP is contained in a `<?php  ?>` pseudo-tag. The header, footer, front-page, and generic page templates are found in the root of the theme. Templates in the `page-templates` directory are for specific types of pages, such as the program landing pages. The `partial-templates` directory holds any templates that are included by other templates for reuse on multiple pages (actually the header and footer templates are an exception to this rule).
+
+## Submitting changes
+1. To work on the project, you must first open a branch for your changes in git. Do not make commits directly onto the master branch.
+2. With Github Desktop you can click on the current branch at the top and then the `New branch` button. Choose a name that describes the work you're doing.
+3. If you are reusing a branch you've worked on previously, make sure to sync the branch with master first. Go to 'Branch' > 'Merge into current branch...' in the top menu to do so.
+4. Once you're ready to add a set of changes to your branch, fill out the commit form in the bottom left. Describe your work succinctly in the top line and add additional info in the text box. Click the commit button and 'Publish' or 'Push' your branch up to GitHub.
+5. Once you're satisfied with your branch [submit a pull request](https://github.com/gmvi/vera-wordpress-theme/compare/). Choose your branch as the compare branch to see all the changes you've made and then create the pull request. George will review your work and accept it or ask for additional changes.
